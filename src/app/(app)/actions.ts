@@ -43,3 +43,27 @@ export async function disconnectMeta(formData: FormData) {
   await db.delete(metaConnections).where(eq(metaConnections.id, id));
   revalidatePath("/", "layout");
 }
+
+const CURRENCIES = ["USD", "EUR", "GBP", "AED", "SAR", "LBP", "EGP", "QAR", "KWD", "TRY", "CAD", "AUD"];
+
+export async function saveProfile(formData: FormData) {
+  const { user, workspaceId } = await requireWorkspace();
+  const name = String(formData.get("name") ?? "").trim().slice(0, 80);
+  const workspaceName = String(formData.get("workspace") ?? "").trim().slice(0, 80);
+  const currency = String(formData.get("currency") ?? "");
+  const timezone = String(formData.get("timezone") ?? "");
+  const validTz = Intl.supportedValuesOf("timeZone").includes(timezone);
+  const db = getDb();
+  const { organization, user: userTable } = await import("@/db/schema");
+  if (name) await db.update(userTable).set({ name, ...(validTz ? { timezone } : {}) }).where(eq(userTable.id, user.id));
+  await db
+    .update(organization)
+    .set({
+      ...(workspaceName ? { name: workspaceName } : {}),
+      ...(CURRENCIES.includes(currency) ? { currency } : {}),
+      ...(validTz ? { timezone } : {}),
+    })
+    .where(eq(organization.id, workspaceId));
+  revalidatePath("/", "layout");
+  redirect("/settings/profile?saved=1");
+}

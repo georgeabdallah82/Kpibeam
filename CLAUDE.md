@@ -43,6 +43,11 @@ Secrets: `wrangler secret put NAME` (production) and `.dev.vars` (local, git-ign
   Purchases: first of omni_purchase › purchase › offsite_conversion.fb_pixel_purchase (never summed).
   Test cron locally: `npx wrangler dev --test-scheduled` then GET `/__scheduled?cron=17+*+*+*+*`.
 - Dates on dashboards are in the ad account's timezone (Meta reports days in it).
+- Dashboard: `/dashboard/[accountId]` (overview), `/c/[campaignId]` (ad sets), `/s/[adsetId]` (ads). Server-rendered,
+  no chart library (SVG in `src/components/dashboard/chart.tsx`). Range/sort live in the URL (`range`, `from`, `to`,
+  `sort`, `dir`). Queries in `src/queries/dashboard.ts` (raw D1 SQL, sums → `metrics()`); CTR = link clicks / impressions.
+  Winners/wasters: ads with ≥2% of period spend; winners best ROAS with purchases, wasters worst ROAS.
+  Always scope by workspace via `accountOr404()`.
 
 ## Brand rules (follow exactly)
 - Colours (Tailwind names): `ink` #0A0A0B (main dark bg), `lime` #C6F432 (accent, ≤10% of a screen: the ONE key
@@ -63,4 +68,4 @@ Secrets: `wrangler secret put NAME` (production) and `.dev.vars` (local, git-ign
 
 ## Roadmap
 V1: setup → hello-world deploy → auth → landing → Meta connect → sync → dashboard/settings/multi-account.
-Later (schema must allow): Shopify true ROAS, team members & roles, billing, weekly email reports, Arabic RTL, AI insights.
+Next: owner-only `/admin` (ADMIN_EMAILS). Later (schema must allow): Shopify true ROAS, team members & roles, billing, weekly email reports, Arabic RTL, AI insights.

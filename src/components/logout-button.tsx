@@ -13,10 +13,11 @@ export function LogoutButton() {
         router.push("/login");
         router.refresh();
       }}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-muted hover:text-paper"
+      aria-label="Log out"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm text-muted hover:text-paper sm:px-4"
     >
       <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
-      Log out
+      <span className="hidden sm:inline">Log out</span>
     </button>
   );
 }
