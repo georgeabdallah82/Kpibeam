@@ -1,0 +1,25 @@
+KPIBEAM — COLOUR CODES
+======================
+
+PRIMARY
+Ink          HEX #0A0A0B   RGB 10 10 11     CMYK 60 40 40 100 (rich black)
+Laser Lime   HEX #C6F432   RGB 198 244 50   CMYK 22 0 85 0
+Paper        HEX #F3F1EA   RGB 243 241 234  CMYK 3 3 7 0
+
+SECONDARY (supporting roles only)
+Graphite     HEX #26272B   RGB 38 39 43     CMYK 70 62 55 60   — cards and panels on Ink
+Stone        HEX #D9D5C8   RGB 217 213 200  CMYK 14 12 20 0    — dividers and cards on Paper
+Signal Blue  HEX #4C6FFF   RGB 76 111 255   CMYK 72 58 0 0     — links, 2nd chart series
+Coral        HEX #FF6B4A   RGB 255 107 74   CMYK 0 70 72 0     — drops and warnings (always with ▼)
+
+RULES
+- 60% Ink or Paper, 30% the other neutral, 10% Laser Lime at most.
+- Text on Lime is always Ink, never white.
+- Never put Lime text or the lime I on white or Paper: it can't be read. Use the all-black logo there.
+- CMYK values are a starting point. Ask your printer for a proof before printing: lime changes a lot on paper.
+
+FONTS (all free on Google Fonts)
+- Headlines: Geist — https://fonts.google.com/specimen/Geist
+- Body text: Inter — https://fonts.google.com/specimen/Inter
+- Labels & numbers: Geist Mono — https://fonts.google.com/specimen/Geist+Mono
+- Arabic: IBM Plex Sans Arabic — https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic
