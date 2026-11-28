@@ -20,8 +20,21 @@ const notices: Record<string, string> = {
 const fmtDate = (d: Date | null) =>
   d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
 
-export default async function ConnectedAccountsPage({ searchParams }: { searchParams: Promise<{ meta?: string }> }) {
-  const { meta } = await searchParams;
+const stepHelp: Record<string, string> = {
+  key: "TOKEN_ENCRYPTION_KEY is missing or shorter than 32 characters in Cloudflare.",
+  exchange: "Meta rejected the login code. Check META_APP_SECRET and the App ID.",
+  debug: "Couldn't verify the Meta token. Check META_APP_SECRET.",
+  me: "Couldn't read your Facebook profile.",
+  save: "Couldn't save the connection.",
+  adaccounts: "Couldn't list your ad accounts.",
+};
+
+export default async function ConnectedAccountsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ meta?: string; step?: string; code?: string }>;
+}) {
+  const { meta, step, code } = await searchParams;
   const { workspaceId } = await requireWorkspace();
   const connections = await getDb().query.metaConnections.findMany({
     where: eq(metaConnections.workspaceId, workspaceId),
@@ -46,6 +59,12 @@ export default async function ConnectedAccountsPage({ searchParams }: { searchPa
       {meta && notices[meta] && (
         <p role="status" className="rounded-sm border border-line px-4 py-3 text-sm">
           {notices[meta]}
+          {step && (
+            <span className="num mt-2 block text-xs text-muted">
+              Details: step {step}
+              {code ? `, Meta code ${code}` : ""}. {stepHelp[step] ?? ""}
+            </span>
+          )}
         </p>
       )}
 

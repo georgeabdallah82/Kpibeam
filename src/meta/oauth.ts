@@ -26,13 +26,18 @@ export async function exchangeCodeForLongLivedToken(env: MetaEnv, code: string) 
     redirect_uri: redirectUri(env),
     code,
   });
-  const long = await graphGet<TokenResponse>(env, "oauth/access_token", {
-    grant_type: "fb_exchange_token",
-    client_id: env.META_APP_ID,
-    client_secret: env.META_APP_SECRET,
-    fb_exchange_token: short.data.access_token,
-  });
-  return long.data;
+  try {
+    const long = await graphGet<TokenResponse>(env, "oauth/access_token", {
+      grant_type: "fb_exchange_token",
+      client_id: env.META_APP_ID,
+      client_secret: env.META_APP_SECRET,
+      fb_exchange_token: short.data.access_token,
+    });
+    return long.data;
+  } catch {
+    // Facebook Login for Business can already return a long-lived token; keep the one we have.
+    return short.data;
+  }
 }
 
 /** Scopes and expiry of a user token, as Meta reports them. */

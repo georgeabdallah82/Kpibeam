@@ -10,8 +10,8 @@ const STATE_COOKIE = "kb_meta_state";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const back = (q: string) => {
-    const res = NextResponse.redirect(new URL(`/settings/accounts?meta=${q}`, req.url));
+  const back = (q: string, extra = "") => {
+    const res = NextResponse.redirect(new URL(`/settings/accounts?meta=${q}${extra}`, req.url));
     res.cookies.delete({ name: STATE_COOKIE, path: "/api/meta" });
     return res;
   };
@@ -31,10 +31,14 @@ export async function GET(req: Request) {
   if (!code || !state || !cookieState || state !== cookieState) return back("invalid-state");
 
   const env = getMetaEnv();
+  if (!env.TOKEN_ENCRYPTION_KEY || env.TOKEN_ENCRYPTION_KEY.length < 32) return back("error", "&step=key");
+  let step = "exchange";
   try {
     const token = await exchangeCodeForLongLivedToken(env, code);
+    step = "debug";
     const info = await debugToken(env, token.access_token);
     if (!info.scopes?.includes("ads_read")) return back("missing-permission");
+    step = "me";
     const me = await fetchMe(env, token.access_token);
     const expiresAt = info.expires_at
       ? new Date(info.expires_at * 1000)
@@ -42,6 +46,7 @@ export async function GET(req: Request) {
         ? new Date(Date.now() + token.expires_in * 1000)
         : null;
 
+    step = "save";
     const db = getDb();
     const connectionId = await upsertConnection(db, env, {
       workspaceId,
@@ -52,6 +57,7 @@ export async function GET(req: Request) {
       scopes: info.scopes,
       expiresAt,
     });
+    step = "adaccounts";
     const accounts = await fetchAdAccounts(env, token.access_token);
     await upsertAdAccounts(db, workspaceId, connectionId, accounts);
 
@@ -59,7 +65,8 @@ export async function GET(req: Request) {
     res.cookies.delete({ name: STATE_COOKIE, path: "/api/meta" });
     return res;
   } catch (err) {
-    console.error("meta callback failed", err instanceof MetaApiError ? { code: err.code, msg: err.message } : err);
-    return back("error");
+    const code = err instanceof MetaApiError ? err.code : undefined;
+    console.error("meta callback failed", { step, code, msg: err instanceof Error ? err.message : String(err) });
+    return back("error", `&step=${step}${code ? `&code=${code}` : ""}`);
   }
 }
