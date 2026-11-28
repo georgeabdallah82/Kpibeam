@@ -4,7 +4,7 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   // Lime = the ONE main action on a screen. Text on lime is always ink.
-  primary: "bg-lime text-ink hover:brightness-95",
+  primary: "bg-lime text-on-lime hover:brightness-95",
   secondary: "border border-line text-paper hover:bg-raised",
   ghost: "text-muted hover:text-paper",
 };

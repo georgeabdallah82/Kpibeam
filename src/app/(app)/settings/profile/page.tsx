@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { SettingsTabs } from "@/components/settings-tabs";
 import { saveProfile } from "../../actions";
+import { ThemePicker } from "@/components/theme-switch";
+import { getTheme } from "@/lib/theme";
 
 export const metadata = { title: "Profile" };
 
@@ -32,6 +34,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           Saved.
         </p>
       )}
+      <ThemePicker theme={await getTheme()} />
       <form action={saveProfile} className="flex flex-col gap-5">
         <Field label="Your name" id="name" defaultValue={user.name ?? ""} required />
         <div className="flex flex-col gap-2">

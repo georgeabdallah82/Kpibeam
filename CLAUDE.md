@@ -56,7 +56,8 @@ Secrets: `wrangler secret put NAME` (production) and `.dev.vars` (local, git-ign
   changes, always with ▼). Never lime text on paper/white.
 - Fonts: Geist headings (`font-heading`), Inter body (`font-sans`), Geist Mono labels & numbers (`num`, `label`
   utilities, tabular figures). IBM Plex Sans Arabic later for RTL.
-- Dark-first dashboard, generous space, 8px grid, radii 8/16/24 (`rounded-sm/md/lg`), pill buttons (`rounded-full`),
+- Dark-first dashboard with optional light mode (app area only; use tokens — `bg-ink`/`text-paper`/`bg-graphite`/
+  `text-muted`/`border-line`/`bg-bar`/`text-key`/`bg-keycard`/`text-on-lime` — never raw hex in app components), generous space, 8px grid, radii 8/16/24 (`rounded-sm/md/lg`), pill buttons (`rounded-full`),
   no gradients, no emoji, thin lucide icons (stroke 1.5). Charts: everything neutral except the series that matters (lime).
 - Logos in `public/brand/` (`kpibeam-logo-for-dark-bg.svg`, `kpibeam-logo-black.svg` on light, `kpibeam-icon-rounded.svg`).
 - Tone: short, clear, numbers first. "Your ROAS is 3.4× this week, up 18%." Never hype.
@@ -68,4 +69,6 @@ Secrets: `wrangler secret put NAME` (production) and `.dev.vars` (local, git-ign
 
 ## Roadmap
 V1: setup → hello-world deploy → auth → landing → Meta connect → sync → dashboard/settings/multi-account.
-Next: owner-only `/admin` (ADMIN_EMAILS). Later (schema must allow): Shopify true ROAS, team members & roles, billing, weekly email reports, Arabic RTL, AI insights.
+Done after V1: light mode (app only, `kb_theme` cookie → `data-theme` on the app shell; tokens flip in
+`globals.css`; key number = ink on a lime card in light), owner-only `/admin` (`ADMIN_EMAILS` secret, 404 otherwise).
+Later (schema must allow): Shopify true ROAS, team members & roles, billing, weekly email reports, Arabic RTL, AI insights.

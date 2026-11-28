@@ -93,6 +93,7 @@ type **Secret**, paste the value, **Deploy**.
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | from section 5 | "Continue with Google" (optional) |
 | `RESEND_API_KEY` | from section 6 | password-reset emails |
 | `META_APP_SECRET` | Meta app secret (section 7) | Meta connect |
+| `ADMIN_EMAILS` | your login email (comma-separate several) | owner-only /admin page |
 | `TOKEN_ENCRYPTION_KEY` | any random text, 32+ characters. Never change it | Meta connect |
 
 Never paste secrets into chat, GitHub, or code. Developers can use `npx wrangler secret put NAME` instead.

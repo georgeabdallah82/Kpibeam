@@ -26,11 +26,11 @@ export function KpiGrid({ now, prev, currency }: { now: Metrics; prev: Metrics; 
       {kpis.map((k) => (
         <div
           key={k.label}
-          className={`flex flex-col gap-2 rounded-md bg-graphite p-4 sm:gap-3 sm:p-5 ${k.key ? "col-span-2 sm:col-span-1" : ""}`}
+          className={`flex flex-col gap-2 rounded-md p-4 sm:gap-3 sm:p-5 ${k.key ? "col-span-2 bg-keycard sm:col-span-1" : "bg-graphite"}`}
         >
           <span className="label">{k.label}</span>
           <span
-            className={`num font-medium tracking-[-0.02em] ${k.key ? "text-4xl text-lime sm:text-[26px]" : "text-xl sm:text-[26px]"}`}
+            className={`num font-medium tracking-[-0.02em] ${k.key ? "text-4xl text-key sm:text-[26px]" : "text-xl sm:text-[26px]"}`}
           >
             {k.value}
           </span>

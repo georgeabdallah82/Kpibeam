@@ -49,12 +49,12 @@ function cell(r: Row, k: SortKey, currency: string) {
 function roasClass(r: Row, accountRoas: number | null) {
   if (r.roas == null) return "";
   if (r.roas < 1 && r.spend > 0) return "text-coral";
-  if (accountRoas && r.roas >= accountRoas * 1.25) return "text-lime";
+  if (accountRoas && r.roas >= accountRoas * 1.25) return "text-key font-semibold";
   return "";
 }
 
 const statusDot = (s: string | null) =>
-  s === "ACTIVE" ? "bg-paper" : s && s !== "ACTIVE" ? "bg-[#4A4B51]" : "bg-[#4A4B51]";
+  s === "ACTIVE" ? "bg-paper" : "bg-bar";
 
 export function EntityTable({ title, rows, currency, accountRoas, baseHref, sort, dir, hrefFor, emptyText }: Props) {
   const sep = baseHref.includes("?") ? "&" : "?";

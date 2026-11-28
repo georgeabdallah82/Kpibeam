@@ -25,11 +25,11 @@ export function SpendRevenueChart({ series, currency }: { series: DayPoint[]; cu
         <h2 className="text-base font-semibold">Spend vs revenue</h2>
         <div className="label flex gap-4">
           <span className="flex items-center gap-1.5">
-            <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-[#4A4B51]" />
+            <span aria-hidden="true" className="size-2.5 rounded-[2px] bg-bar" />
             Spend
           </span>
           <span className="flex items-center gap-1.5">
-            <span aria-hidden="true" className="h-0.5 w-3.5 bg-lime" />
+            <span aria-hidden="true" className="h-0.5 w-3.5 bg-lime outline outline-1 outline-paper/40" />
             Revenue
           </span>
         </div>
@@ -42,13 +42,14 @@ export function SpendRevenueChart({ series, currency }: { series: DayPoint[]; cu
         className="block h-44 w-full sm:h-60"
       >
         {[0.25, 0.5, 0.75].map((f) => (
-          <line key={f} x1={0} x2={W} y1={H * f} y2={H * f} stroke="#34353A" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+          <line key={f} x1={0} x2={W} y1={H * f} y2={H * f} stroke="var(--color-line)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
         ))}
         {series.map((p, i) => (
-          <rect key={p.date} x={i * slot + (slot - barW) / 2} y={y(p.spend)} width={barW} height={H - y(p.spend)} rx={2} fill="#4A4B51">
+          <rect key={p.date} x={i * slot + (slot - barW) / 2} y={y(p.spend)} width={barW} height={H - y(p.spend)} rx={2} fill="var(--color-bar)">
             <title>{`${shortDate(p.date)}: spend ${money(p.spend, currency)}, revenue ${money(p.revenue, currency)}`}</title>
           </rect>
         ))}
+        <polyline className="chart-key-outline" points={line} fill="none" stroke="#0A0A0B" strokeWidth={5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         <polyline points={line} fill="none" stroke="#C6F432" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="num flex justify-between text-[11px] text-muted">
