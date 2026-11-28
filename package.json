@@ -11,20 +11,28 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "deploy:ci": "wrangler d1 migrations apply kpibeam-db --remote && opennextjs-cloudflare deploy",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply kpibeam-db --local",
+    "auth:schema": "npx auth@1.7.28 generate --config auth.cli.ts --output src/db/schema/auth.ts --yes"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",
+    "better-auth": "^1.7.28",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.82.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "wrangler": "^4.169.0"

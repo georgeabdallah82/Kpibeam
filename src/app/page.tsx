@@ -6,7 +6,10 @@ export default function Home() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/kpibeam-logo-for-dark-bg.svg" alt="KPIBEAM" width={140} height={39} />
       <h1 className="text-5xl font-semibold leading-none sm:text-7xl">See the number that matters.</h1>
-      <p className="label">Deployed on Cloudflare Workers · v0.1</p>
+      <div className="flex gap-3">
+        <a href="/signup" className="inline-flex min-h-11 items-center rounded-full bg-lime px-6 text-sm font-semibold text-ink">Start free</a>
+        <a href="/login" className="inline-flex min-h-11 items-center rounded-full border border-line px-6 text-sm">Log in</a>
+      </div>
     </main>
   );
 }

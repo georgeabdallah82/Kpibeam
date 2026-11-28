@@ -10,7 +10,8 @@ Design target: mockups at https://claude.ai/artifact/JiziBoL8ub9gatkr94TYTG (das
 ## Stack
 - Next.js 16 (App Router, TypeScript, `src/`), deployed to **Cloudflare Workers** via `@opennextjs/cloudflare` 1.x.
 - Tailwind CSS 4 (tokens in `src/app/globals.css` `@theme`), lucide-react icons.
-- D1 + Drizzle ORM, Better Auth (email/password + Google, organization plugin = "workspace") — added in later steps.
+- D1 + Drizzle ORM (`src/db`), Better Auth (`src/lib/auth*.ts`): email/password (PBKDF2 via WebCrypto), Google (enabled
+  only when its env vars exist), organization plugin = "workspace" (auto-created on first session), Resend for email.
 - KV (OAuth state, cooldowns), Queues + Cron Triggers (Meta sync), all on the same Worker.
 - Meta Graph / Marketing API **v26.0** (keep the version in one constant/env var `META_GRAPH_VERSION`).
 
@@ -18,10 +19,13 @@ Design target: mockups at https://claude.ai/artifact/JiziBoL8ub9gatkr94TYTG (das
 - `npm run dev` — Next dev server (bindings via `initOpenNextCloudflareForDev`, local secrets from `.dev.vars`).
 - `npm run preview` — build for Workers and run locally in workerd (closest to production).
 - `npm run deploy` — build + deploy (normally done by Workers Builds on push to `main`).
+- `npm run db:generate` — new SQL migration from `src/db/schema` changes; `npm run db:migrate:local` applies it locally.
+- `npm run auth:schema` — regenerate Better Auth tables (`src/db/schema/auth.ts`) after changing auth plugins/fields.
 - `npm run lint` — TypeScript check. `npm run cf-typegen` — regenerate `cloudflare-env.d.ts` after editing `wrangler.jsonc`.
 
 ## Deploy
-GitHub `main` → Cloudflare Workers Builds (auto). Work happens on feature branches + PRs; merging to `main` deploys.
+GitHub `main` → Cloudflare Workers Builds (auto). Build: `npx opennextjs-cloudflare build`; deploy: `npm run deploy:ci`
+(applies D1 migrations, then deploys). Live: https://kpibeam.kpibeam.workers.dev. Work happens on feature branches + PRs; merging to `main` deploys.
 Secrets: `wrangler secret put NAME` (production) and `.dev.vars` (local, git-ignored). **Never commit secrets.**
 
 ## Architecture rules

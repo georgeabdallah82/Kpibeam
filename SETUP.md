@@ -20,7 +20,9 @@ npm run dev                    # open http://localhost:3000
 
 ---
 
-## 2. Cloudflare: deploy from GitHub (first deploy)
+## 2. Cloudflare: deploy from GitHub (first deploy) — done ✓
+
+Live at https://kpibeam.kpibeam.workers.dev
 
 Goal: every time code lands on the `main` branch, Cloudflare builds and publishes it automatically.
 
@@ -60,17 +62,55 @@ limits.
 
 ---
 
-## 3. Cloudflare resources *(later — database step)*
-D1 database `kpibeam-db`, KV namespace `kpibeam-kv`, queues `kpibeam-sync` and `kpibeam-sync-dlq`.
-Exact commands/clicks will be added here.
+## 3. Database (Cloudflare D1)
 
-## 4. Secrets *(later)*
-Production secrets are added with `npx wrangler secret put NAME` (or dashboard → your Worker → **Settings** →
-**Variables and Secrets** → **Add** → type **Secret**). The list is in `.env.example`.
+1. Cloudflare dashboard → left sidebar **Storage & databases** → **D1 SQL database** → **Create database**.
+2. Name: `kpibeam-db`. Location: leave on automatic. Click **Create**.
+3. On the database page, copy the **Database ID** (looks like `a1b2c3d4-...`) and send it to Claude.
+   It is not a secret. Claude puts it in `wrangler.jsonc`.
 
-## 5. Google login *(later — auth step)*
+The tables are created automatically on every deploy (`npm run deploy:ci` runs the migrations first).
 
-## 6. Email for password resets (Resend) *(later — auth step)*
+### Change the deploy command (once)
+Workers & Pages → **kpibeam** → **Settings** → **Build** → **Build configuration** → edit:
+- Deploy command: `npm run deploy:ci`
+- Save.
+
+## 4. Secrets
+
+Workers & Pages → **kpibeam** → **Settings** → **Variables and Secrets** → **Add**. For each row choose
+type **Secret**, paste the value, **Deploy**.
+
+| Name | Value | Needed for |
+|---|---|---|
+| `BETTER_AUTH_SECRET` | any random text, 32+ characters (use a password generator) | login (required) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | from section 5 | "Continue with Google" (optional) |
+| `RESEND_API_KEY` | from section 6 | password-reset emails |
+| `META_APP_SECRET`, `TOKEN_ENCRYPTION_KEY` | *(later — Meta step)* | |
+
+Never paste secrets into chat, GitHub, or code. Developers can use `npx wrangler secret put NAME` instead.
+
+## 5. Google login (optional — the button only appears once this is set)
+
+1. Go to **console.cloud.google.com** → top bar project picker → **New project** → name `KPIBEAM` → **Create**.
+2. Menu → **APIs & Services** → **OAuth consent screen** (may be called **Google Auth Platform**) → **Get started**.
+   App name `KPIBEAM`, support email = yours, audience **External**, contact email = yours → **Create**.
+3. **Clients** (or **Credentials** → **Create credentials** → **OAuth client ID**) → type **Web application**,
+   name `KPIBEAM web`.
+4. **Authorized JavaScript origins**: `https://kpibeam.kpibeam.workers.dev` (later also `https://app.kpibeam.com`).
+5. **Authorized redirect URIs**: `https://kpibeam.kpibeam.workers.dev/api/auth/callback/google`
+   (later also `https://app.kpibeam.com/api/auth/callback/google`).
+6. **Create**. Copy the **Client ID** and **Client secret** into the two secrets from section 4.
+7. **Audience** → **Publish app** so anyone can sign in (only basic profile/email is requested, no review needed).
+
+## 6. Email for password resets (Resend)
+
+1. Sign up at **resend.com**.
+2. **API Keys** → **Create API key** → name `kpibeam`, permission **Sending access** → copy the key into the
+   `RESEND_API_KEY` secret (section 4).
+3. Until you own a domain, Resend only delivers to **your own** email address (sender `onboarding@resend.dev`).
+4. After buying kpibeam.com: Resend → **Domains** → **Add domain** → `kpibeam.com` → add the DNS records it shows
+   in Cloudflare → **Verify**. Then Claude changes `EMAIL_FROM` to `KPIBEAM <hello@kpibeam.com>`.
 
 ## 7. Meta app *(later — Meta connect step)*
 Summary of what's coming:
