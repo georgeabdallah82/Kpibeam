@@ -75,3 +75,35 @@ export async function setTheme(formData: FormData) {
   (await cookies()).set("kb_theme", value, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   revalidatePath("/", "layout");
 }
+
+/**
+ * Permanently delete the user and every workspace they own (cascades to Meta connections, ad accounts,
+ * synced numbers and sync jobs). Revokes KPIBEAM's access on Meta first, best effort.
+ */
+export async function deleteAccount(formData: FormData) {
+  const { user } = await requireWorkspace();
+  if (String(formData.get("confirm")).trim().toUpperCase() !== "DELETE") redirect("/settings/profile?delete=confirm");
+  const db = getDb();
+  const schema = await import("@/db/schema");
+  const owned = await db.query.member.findMany({
+    where: and(eq(schema.member.userId, user.id), eq(schema.member.role, "owner")),
+  });
+  const env = getMetaEnv();
+  for (const m of owned) {
+    const conns = await db.query.metaConnections.findMany({ where: eq(metaConnections.workspaceId, m.organizationId) });
+    for (const c of conns) {
+      try {
+        await revokePermissions(env, await getConnectionToken(env, c));
+      } catch {
+        /* token may already be invalid */
+      }
+    }
+    await db.delete(schema.organization).where(eq(schema.organization.id, m.organizationId));
+  }
+  // Sessions, login methods and memberships cascade from the user row.
+  await db.delete(schema.user).where(eq(schema.user.id, user.id));
+  const { cookies } = await import("next/headers");
+  const jar = await cookies();
+  for (const c of jar.getAll()) if (c.name.includes("better-auth")) jar.delete(c.name);
+  redirect("/?account=deleted");
+}
