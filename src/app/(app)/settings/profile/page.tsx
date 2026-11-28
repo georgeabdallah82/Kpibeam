@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
-import { organization } from "@/db/schema";
+import { account as accountTable, organization } from "@/db/schema";
 import { requireWorkspace } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -8,6 +8,7 @@ import { SettingsTabs } from "@/components/settings-tabs";
 import { saveProfile } from "../../actions";
 import { ThemePicker } from "@/components/theme-switch";
 import { getTheme } from "@/lib/theme";
+import { ChangePasswordForm } from "@/components/change-password-form";
 
 export const metadata = { title: "Profile" };
 
@@ -20,6 +21,11 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const { user, workspaceId } = await requireWorkspace();
   const ws = await getDb().query.organization.findFirst({ where: eq(organization.id, workspaceId) });
   const zones = Intl.supportedValuesOf("timeZone");
+  const hasPassword = Boolean(
+    await getDb().query.account.findFirst({
+      where: and(eq(accountTable.userId, user.id), eq(accountTable.providerId, "credential")),
+    }),
+  );
   const tz = ws?.timezone ?? (user as { timezone?: string | null }).timezone ?? "";
 
   return (
@@ -72,6 +78,13 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           Save
         </Button>
       </form>
+      {hasPassword ? (
+        <div className="border-t border-line pt-8">
+          <ChangePasswordForm />
+        </div>
+      ) : (
+        <p className="border-t border-line pt-8 text-sm text-muted">You sign in with Google, so there&apos;s no password to change.</p>
+      )}
     </div>
   );
 }
