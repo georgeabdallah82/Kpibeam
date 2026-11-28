@@ -36,6 +36,12 @@ Secrets: `wrangler secret put NAME` (production) and `.dev.vars` (local, git-ign
   computed from sums, never stored or averaged.
 - Meta tokens encrypted at rest (AES-GCM, `TOKEN_ENCRYPTION_KEY`). Never log tokens.
 - Sync never runs in a request: cron enqueues, queue consumer fetches. Respect Meta usage headers; back off.
+  `worker.ts` = custom Worker entry (OpenNext fetch + `scheduled` + `queue`). Sync code lives in `src/sync/` and must
+  not import Next.js APIs. Planner: `src/sync/plan.ts` (hourly cron `17 * * * *`; 90-day backfill in 30-day chunks per
+  level; refresh last 7 days every ~3h, 28 days at 03:xx UTC). Consumer: `src/sync/consumer.ts` (jobs in `sync_jobs`;
+  auth error → connection expired; rate limit → delayed retry; 5 attempts → error; DLQ `kpibeam-sync-dlq`).
+  Purchases: first of omni_purchase › purchase › offsite_conversion.fb_pixel_purchase (never summed).
+  Test cron locally: `npx wrangler dev --test-scheduled` then GET `/__scheduled?cron=17+*+*+*+*`.
 - Dates on dashboards are in the ad account's timezone (Meta reports days in it).
 
 ## Brand rules (follow exactly)

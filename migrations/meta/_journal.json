@@ -15,6 +15,13 @@
       "when": 1795828696492,
       "tag": "0001_meta_connections",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795830707306,
+      "tag": "0002_ads_insights_sync",
+      "breakpoints": true
     }
   ]
 }

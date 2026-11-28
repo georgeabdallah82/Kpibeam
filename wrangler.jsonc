@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kpibeam",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   "compatibility_date": "2026-11-28",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -22,6 +22,20 @@
       "migrations_dir": "migrations"
     }
   ],
+  "queues": {
+    "producers": [{ "binding": "SYNC_QUEUE", "queue": "kpibeam-sync" }],
+    "consumers": [
+      {
+        "queue": "kpibeam-sync",
+        "max_batch_size": 4,
+        "max_batch_timeout": 5,
+        "max_retries": 10,
+        "dead_letter_queue": "kpibeam-sync-dlq"
+      }
+    ]
+  },
+  // Hourly sync planner (UTC). Each account refreshes about every 3 hours.
+  "triggers": { "crons": ["17 * * * *"] },
   "upload_source_maps": true,
   "observability": { "enabled": true },
   "vars": {
