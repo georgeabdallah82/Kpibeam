@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "kpibeam-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "074b867f-8452-4a28-8785-6a5fea93b103",
       "migrations_dir": "migrations"
     }
   ],
