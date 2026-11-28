@@ -62,13 +62,20 @@ export type MetaAdAccount = {
   business?: { id: string; name: string };
 };
 
+const AD_ACCOUNT_FIELDS = "id,name,currency,timezone_name,account_status";
+
+/** Ad accounts the user can read. `business{}` needs business_management, so it is only a best-effort extra. */
 export async function fetchAdAccounts(env: MetaEnv, token: string) {
-  return graphGetAll<MetaAdAccount>(
-    env,
-    "me/adaccounts",
-    { fields: "id,name,currency,timezone_name,account_status,business{id,name}", limit: "200" },
-    token,
-  );
+  try {
+    return await graphGetAll<MetaAdAccount>(
+      env,
+      "me/adaccounts",
+      { fields: `${AD_ACCOUNT_FIELDS},business{id,name}`, limit: "200" },
+      token,
+    );
+  } catch {
+    return graphGetAll<MetaAdAccount>(env, "me/adaccounts", { fields: AD_ACCOUNT_FIELDS, limit: "200" }, token);
+  }
 }
 
 /** Revoke all permissions this user granted to the app (best effort). */
