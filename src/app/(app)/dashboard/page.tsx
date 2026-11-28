@@ -36,9 +36,12 @@ export default async function DashboardPage() {
       </p>
       <ul className="flex flex-col gap-2">
         {tracked.map((a) => (
-          <li key={a.id} className="flex items-center justify-between rounded-md bg-graphite px-4 py-3">
-            <span className="truncate">{a.name}</span>
-            <span className="label">{a.syncState}</span>
+          <li key={a.id} className="flex flex-col gap-1 rounded-md bg-graphite px-4 py-3">
+            <span className="flex items-center justify-between gap-4">
+              <span className="truncate">{a.name}</span>
+              <span className="label">{a.backfillDoneAt && a.syncState === "idle" ? "synced" : a.syncState}</span>
+            </span>
+            {a.lastError && <span className="num text-xs text-coral">▼ {a.lastError}</span>}
           </li>
         ))}
       </ul>

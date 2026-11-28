@@ -8,11 +8,19 @@ import { requireWorkspace } from "@/lib/auth";
 import { getMetaEnv } from "@/meta/env";
 import { revokePermissions } from "@/meta/oauth";
 import { getConnectionToken, setEnabledAccounts } from "@/meta/store";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { planBackfillsFor, type SyncEnv } from "@/sync/plan";
 
 export async function saveAccountSelection(formData: FormData) {
   const { workspaceId } = await requireWorkspace();
   const ids = formData.getAll("account").map(String);
   await setEnabledAccounts(getDb(), workspaceId, ids);
+  // Start the 90-day backfill right away instead of waiting for the hourly cron.
+  try {
+    await planBackfillsFor(getCloudflareContext().env as unknown as SyncEnv, ids);
+  } catch (e) {
+    console.error("could not queue backfill (cron will retry)", e);
+  }
   revalidatePath("/", "layout");
   redirect(ids.length ? "/dashboard" : "/settings/accounts");
 }

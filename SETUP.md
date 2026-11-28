@@ -76,6 +76,12 @@ Workers & Pages → **kpibeam** → **Settings** → **Build** → **Build confi
 - Deploy command: `npm run deploy:ci`
 - Save.
 
+### Queues (background sync)
+Storage & databases (or Compute) → **Queues** → **Create queue**: `kpibeam-sync`, then `kpibeam-sync-dlq`
+(Jurisdiction: None). They show "Inactive" until the app is deployed with them.
+
+If syncs fail with "exceeded CPU" errors in the logs, upgrade to **Workers Paid** (section 2d).
+
 ## 4. Secrets
 
 Workers & Pages → **kpibeam** → **Settings** → **Variables and Secrets** → **Add**. For each row choose
