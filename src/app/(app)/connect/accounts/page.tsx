@@ -50,7 +50,7 @@ export default async function ChooseAccountsPage() {
               name="account"
               value={a.id}
               defaultChecked={anyEnabled ? a.enabled : a.accountStatus === 1}
-              className="size-5 accent-[#C6F432]"
+              className="size-5 accent-[#9DBF1F]"
             />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate font-medium">{a.name}</span>

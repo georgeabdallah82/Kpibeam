@@ -13,6 +13,11 @@
   --color-muted: #a3a19a;
   --color-line: #34353a;
   --color-raised: #1a1b1e;
+  /* semantic extras (flip with the theme, see "Light mode" below) */
+  --color-bar: #4a4b51; /* neutral chart bars, inactive dots */
+  --color-key: #c6f432; /* the ONE key number */
+  --color-keycard: #26272b; /* its card */
+  --color-on-lime: #0a0a0b; /* text on lime: always ink, in every theme */
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -50,4 +55,55 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+/*
+ * Light mode — app area only (dashboard, settings). Marketing and auth pages stay dark.
+ * The app shell sets data-theme="dark" | "light" | "system" from the kb_theme cookie.
+ * In light mode ink/paper swap roles (page bg ↔ text), so `bg-ink text-paper` keeps working.
+ * Brand rule: never lime text on paper → the key number is ink on a lime card instead.
+ */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f3f1ea;
+  --color-paper: #0a0a0b;
+  --color-graphite: #fbfaf6;
+  --color-raised: #ebe8de;
+  --color-line: #d9d5c8;
+  --color-muted: #5f5d57;
+  --color-coral: #c93c1c; /* darker coral so small text passes contrast on paper */
+  --color-bar: #c9c4b4;
+  --color-key: #0a0a0b;
+  --color-keycard: #c6f432;
+}
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    color-scheme: light;
+    --color-ink: #f3f1ea;
+    --color-paper: #0a0a0b;
+    --color-graphite: #fbfaf6;
+    --color-raised: #ebe8de;
+    --color-line: #d9d5c8;
+    --color-muted: #5f5d57;
+    --color-coral: #c93c1c;
+    --color-bar: #c9c4b4;
+    --color-key: #0a0a0b;
+    --color-keycard: #c6f432;
+  }
+}
+
+/* Logo swap: white wordmark on dark, black wordmark on light. */
+.logo-on-light { display: none; }
+[data-theme="light"] .logo-on-dark { display: none; }
+[data-theme="light"] .logo-on-light { display: block; }
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .logo-on-dark { display: none; }
+  [data-theme="system"] .logo-on-light { display: block; }
+}
+
+/* Lime chart line gets an ink outline on light backgrounds so it stays visible. */
+.chart-key-outline { display: none; }
+[data-theme="light"] .chart-key-outline { display: inline; }
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .chart-key-outline { display: inline; }
 }

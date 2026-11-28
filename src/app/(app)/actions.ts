@@ -67,3 +67,11 @@ export async function saveProfile(formData: FormData) {
   revalidatePath("/", "layout");
   redirect("/settings/profile?saved=1");
 }
+
+export async function setTheme(formData: FormData) {
+  const { cookies } = await import("next/headers");
+  const value = String(formData.get("theme"));
+  if (!["dark", "light", "system"].includes(value)) return;
+  (await cookies()).set("kb_theme", value, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  revalidatePath("/", "layout");
+}
