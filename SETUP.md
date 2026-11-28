@@ -130,7 +130,7 @@ approve in the normal Facebook window.
    - Deauthorize callback URL: `https://kpibeam.kpibeam.workers.dev/api/meta/deauthorize`
 5. **Facebook Login for Business → Configurations → Create**: name `KPIBEAM read ads`, token type
    **User access token**, assets **Ad accounts**, permission **ads_read**. Copy the **Configuration ID**.
-6. Not secret (Claude puts them in `wrangler.jsonc`): **App ID** `1152096697192744`, **Configuration ID**.
+6. Not secret (Claude puts them in `wrangler.jsonc`): **App ID** `1155178510709512`, **Configuration ID** `1152096697192744`.
 7. Secrets in Cloudflare (section 4): `META_APP_SECRET` (App settings → Basic → App secret → Show) and
    `TOKEN_ENCRYPTION_KEY` (32+ random characters; **never change it** or every connection must reconnect).
 

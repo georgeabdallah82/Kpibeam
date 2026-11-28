@@ -27,8 +27,8 @@
   "vars": {
     "APP_URL": "https://kpibeam.kpibeam.workers.dev",
     "EMAIL_FROM": "KPIBEAM <onboarding@resend.dev>",
-    "META_APP_ID": "1152096697192744",
-    "META_LOGIN_CONFIG_ID": "REPLACE_WITH_META_CONFIG_ID",
+    "META_APP_ID": "1155178510709512",
+    "META_LOGIN_CONFIG_ID": "1152096697192744",
     "META_GRAPH_VERSION": "v26.0"
   }
 }
