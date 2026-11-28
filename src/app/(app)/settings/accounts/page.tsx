@@ -6,6 +6,7 @@ import { requireWorkspace } from "@/lib/auth";
 import { getMetaEnv, metaConfigured } from "@/meta/env";
 import { buttonClass } from "@/components/ui/button";
 import { disconnectMeta } from "../../actions";
+import { SettingsTabs } from "@/components/settings-tabs";
 
 export const metadata = { title: "Connected accounts" };
 
@@ -48,6 +49,7 @@ export default async function ConnectedAccountsPage({
         <div className="flex flex-col gap-2">
           <p className="label">Settings</p>
           <h1 className="text-3xl font-semibold">Connected accounts</h1>
+          <SettingsTabs active="accounts" />
         </div>
         {configured && (
           <a href="/api/meta/connect" className={buttonClass(connections.length ? "secondary" : "primary")}>
