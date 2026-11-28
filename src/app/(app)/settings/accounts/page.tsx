@@ -32,9 +32,9 @@ const stepHelp: Record<string, string> = {
 export default async function ConnectedAccountsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ meta?: string; step?: string; code?: string }>;
+  searchParams: Promise<{ meta?: string; step?: string; code?: string; msg?: string }>;
 }) {
-  const { meta, step, code } = await searchParams;
+  const { meta, step, code, msg } = await searchParams;
   const { workspaceId } = await requireWorkspace();
   const connections = await getDb().query.metaConnections.findMany({
     where: eq(metaConnections.workspaceId, workspaceId),
@@ -63,6 +63,7 @@ export default async function ConnectedAccountsPage({
             <span className="num mt-2 block text-xs text-muted">
               Details: step {step}
               {code ? `, Meta code ${code}` : ""}. {stepHelp[step] ?? ""}
+              {msg ? ` Meta says: "${msg}"` : ""}
             </span>
           )}
         </p>

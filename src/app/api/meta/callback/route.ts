@@ -67,6 +67,8 @@ export async function GET(req: Request) {
   } catch (err) {
     const code = err instanceof MetaApiError ? err.code : undefined;
     console.error("meta callback failed", { step, code, msg: err instanceof Error ? err.message : String(err) });
-    return back("error", `&step=${step}${code ? `&code=${code}` : ""}`);
+    // Meta's message is safe to show (no tokens) and makes support far easier.
+    const msg = err instanceof MetaApiError ? `&msg=${encodeURIComponent(err.message.slice(0, 200))}` : "";
+    return back("error", `&step=${step}${code ? `&code=${code}` : ""}${msg}`);
   }
 }
