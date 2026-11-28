@@ -74,7 +74,12 @@ export async function fetchAdAccounts(env: MetaEnv, token: string) {
       token,
     );
   } catch {
-    return graphGetAll<MetaAdAccount>(env, "me/adaccounts", { fields: AD_ACCOUNT_FIELDS, limit: "200" }, token);
+    try {
+      return await graphGetAll<MetaAdAccount>(env, "me/adaccounts", { fields: AD_ACCOUNT_FIELDS, limit: "200" }, token);
+    } catch {
+      // Last resort: the bare minimum. Currency/timezone are filled in later by the sync.
+      return graphGetAll<MetaAdAccount>(env, "me/adaccounts", { fields: "id,name", limit: "100" }, token);
+    }
   }
 }
 
