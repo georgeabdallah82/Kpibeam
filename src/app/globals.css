@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* KPIBEAM brand tokens — see CLAUDE.md "Brand rules". Use these, never raw hex. */
+@theme {
+  --color-ink: #0a0a0b;
+  --color-lime: #c6f432;
+  --color-paper: #f3f1ea;
+  --color-graphite: #26272b;
+  --color-stone: #d9d5c8;
+  --color-signal: #4c6fff;
+  --color-coral: #ff6b4a;
+  /* supporting neutrals derived from the palette */
+  --color-muted: #a3a19a;
+  --color-line: #34353a;
+  --color-raised: #1a1b1e;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
