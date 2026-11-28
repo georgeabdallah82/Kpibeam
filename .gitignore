@@ -1,0 +1,22 @@
+# deps
+node_modules/
+
+# next / opennext / wrangler build output
+.next/
+.open-next/
+.wrangler/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets — never commit
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+npm-debug.log*
