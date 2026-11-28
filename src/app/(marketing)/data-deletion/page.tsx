@@ -22,11 +22,12 @@ export default function Page() {
 
       <h2>Delete your whole KPIBEAM account</h2>
       <ul>
+        <li>In KPIBEAM, open Settings → Profile → Delete account, type DELETE and confirm.</li>
+        <li>Your account, workspace, Meta connections and all synced data are deleted immediately.</li>
         <li>
-          Email <a href="mailto:privacy@kpibeam.com">privacy@kpibeam.com</a> from the address you signed up with and
-          ask us to delete your account.
+          Can&apos;t log in? Email <a href="mailto:privacy@kpibeam.com">privacy@kpibeam.com</a> from the address you
+          signed up with and we&apos;ll delete it within 30 days.
         </li>
-        <li>We delete your account and all its data within 30 days and confirm by email.</li>
       </ul>
     </DocPage>
   );

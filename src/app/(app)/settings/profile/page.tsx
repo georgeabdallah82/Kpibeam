@@ -5,7 +5,7 @@ import { requireWorkspace } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { SettingsTabs } from "@/components/settings-tabs";
-import { saveProfile } from "../../actions";
+import { deleteAccount, saveProfile } from "../../actions";
 import { ThemePicker } from "@/components/theme-switch";
 import { getTheme } from "@/lib/theme";
 import { ChangePasswordForm } from "@/components/change-password-form";
@@ -16,8 +16,8 @@ const CURRENCIES = ["USD", "EUR", "GBP", "AED", "SAR", "LBP", "EGP", "QAR", "KWD
 const select =
   "min-h-11 rounded-sm border border-line bg-raised px-3 text-base text-paper outline-none focus:border-paper";
 
-export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
-  const { saved } = await searchParams;
+export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string; delete?: string }> }) {
+  const { saved, delete: del } = await searchParams;
   const { user, workspaceId } = await requireWorkspace();
   const ws = await getDb().query.organization.findFirst({ where: eq(organization.id, workspaceId) });
   const zones = Intl.supportedValuesOf("timeZone");
@@ -85,6 +85,29 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       ) : (
         <p className="border-t border-line pt-8 text-sm text-muted">You sign in with Google, so there&apos;s no password to change.</p>
       )}
+      <section aria-labelledby="delete-heading" className="flex flex-col gap-4 border-t border-line pt-8">
+        <h2 id="delete-heading" className="text-lg font-semibold">
+          Delete account
+        </h2>
+        <p className="text-sm text-muted">
+          Deletes your account, your workspace, every connected Meta profile and all synced numbers. KPIBEAM&apos;s
+          access is also removed on Facebook. This can&apos;t be undone.
+        </p>
+        <form action={deleteAccount} className="flex flex-col gap-4">
+          <Field label="Type DELETE to confirm" id="confirm" autoComplete="off" required />
+          {del === "confirm" && (
+            <p role="alert" className="text-sm text-coral">
+              ▼ Type DELETE exactly to confirm.
+            </p>
+          )}
+          <button
+            type="submit"
+            className="inline-flex min-h-11 items-center self-start rounded-full border border-coral px-6 text-sm font-semibold text-coral hover:bg-coral/10"
+          >
+            Delete my account
+          </button>
+        </form>
+      </section>
     </div>
   );
 }
