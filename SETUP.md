@@ -86,7 +86,8 @@ type **Secret**, paste the value, **Deploy**.
 | `BETTER_AUTH_SECRET` | any random text, 32+ characters (use a password generator) | login (required) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | from section 5 | "Continue with Google" (optional) |
 | `RESEND_API_KEY` | from section 6 | password-reset emails |
-| `META_APP_SECRET`, `TOKEN_ENCRYPTION_KEY` | *(later — Meta step)* | |
+| `META_APP_SECRET` | Meta app secret (section 7) | Meta connect |
+| `TOKEN_ENCRYPTION_KEY` | any random text, 32+ characters. Never change it | Meta connect |
 
 Never paste secrets into chat, GitHub, or code. Developers can use `npx wrangler secret put NAME` instead.
 
@@ -112,15 +113,38 @@ Never paste secrets into chat, GitHub, or code. Developers can use `npx wrangler
 4. After buying kpibeam.com: Resend → **Domains** → **Add domain** → `kpibeam.com` → add the DNS records it shows
    in Cloudflare → **Verify**. Then Claude changes `EMAIL_FROM` to `KPIBEAM <hello@kpibeam.com>`.
 
-## 7. Meta app *(later — Meta connect step)*
-Summary of what's coming:
-- Create a **Business** type app at developers.facebook.com, add **Facebook Login for Business** and the
-  **Marketing API**.
-- While the app is in development mode, `ads_read` works for your own ad accounts and anyone you add as a tester.
-- For any client to connect, Meta App Review must grant **Advanced Access to `ads_read`**. That needs:
-  **Business Verification** (start now in Meta Business Settings → Security Centre; it can take days to weeks),
-  a public privacy policy, terms, and a data-deletion URL (we build these pages), and a short screencast of the
-  connect flow.
+## 7. Meta app
+
+KPIBEAM uses **one** Meta app (yours). Clients never touch developers.facebook.com: they click "Connect Meta" and
+approve in the normal Facebook window.
+
+1. developers.facebook.com → **My Apps** → **Create app** → name `KPIBEAM` → use case
+   **Create & manage ads with Marketing API** → connect your Business portfolio → create.
+2. **Use cases** → Customize the Marketing API use case → **Permissions and features** → make sure **ads_read** is
+   added. Leave `ads_management` and `business_management` off.
+3. **App settings → Basic**: App domain `kpibeam.kpibeam.workers.dev`; Privacy policy URL `…/privacy`; Terms URL
+   `…/terms`; User data deletion → **Data deletion callback URL** `https://kpibeam.kpibeam.workers.dev/api/meta/data-deletion`
+   (or the instructions URL `…/data-deletion`); category Business and pages; icon `public/brand/android-chrome-512x512.png`.
+4. **Facebook Login for Business → Settings**:
+   - Valid OAuth Redirect URIs: `https://kpibeam.kpibeam.workers.dev/api/meta/callback`
+   - Deauthorize callback URL: `https://kpibeam.kpibeam.workers.dev/api/meta/deauthorize`
+5. **Facebook Login for Business → Configurations → Create**: name `KPIBEAM read ads`, token type
+   **User access token**, assets **Ad accounts**, permission **ads_read**. Copy the **Configuration ID**.
+6. Not secret (Claude puts them in `wrangler.jsonc`): **App ID** `1155178510709512`, **Configuration ID** `1152096697192744`.
+7. Secrets in Cloudflare (section 4): `META_APP_SECRET` (App settings → Basic → App secret → Show) and
+   `TOKEN_ENCRYPTION_KEY` (32+ random characters; **never change it** or every connection must reconnect).
+
+### Testing before Meta approval
+While the app is unpublished, only people with a role on the app can connect: **App roles → Roles → Add people →
+Tester** (they must accept the invite at developers.facebook.com/requests).
+
+### Going live (App Review)
+1. **Business Verification**: Business portfolio → Start verification (company documents). Days to weeks.
+2. **Become a Tech Provider** (dashboard prompt), then **App Review** → request **Advanced Access** for `ads_read`
+   and the **Ads Management Standard Access** tier if offered.
+3. Meta asks for a screencast: sign up → Connect Meta → choose accounts → dashboard showing numbers. Explain that
+   data is read-only and shown only to the account owner.
+4. When approved: **Publish** the app (left menu).
 
 ## 8. Custom domain *(later)*
 `kpibeam.com` (landing) and `app.kpibeam.com` (app) as custom domains on the `kpibeam` Worker.

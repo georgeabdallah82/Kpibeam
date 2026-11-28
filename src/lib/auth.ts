@@ -26,3 +26,11 @@ export async function requireSession() {
   if (!session) redirect("/login");
   return session;
 }
+
+/** Logged-in user plus their active workspace id. Redirects to /login when logged out. */
+export async function requireWorkspace() {
+  const session = await requireSession();
+  const workspaceId = session.session.activeOrganizationId;
+  if (!workspaceId) redirect("/login");
+  return { session, user: session.user, workspaceId };
+}
